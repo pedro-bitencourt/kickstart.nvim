@@ -11,15 +11,19 @@ return { -- Collection of various small independent plugins/modules
 
     require('mini.files').setup()
 
-    -- Bind <leader>e to open the file explorer
-    vim.keymap.set('n', '<leader>e', function() require('mini.files').open() end, { desc = 'Open [E]xplorer (mini.files)' })
-
     -- Add/delete/replace surroundings (brackets, quotes, etc.)
     --
-    -- - saiw) - [S]urround [A]dd [I]nner [W]ord [)]Paren
-    -- - sd'   - [S]urround [D]elete [']quotes
-    -- - sr)'  - [S]urround [R]eplace [)] [']
-    require('mini.surround').setup()
+    require('mini.surround').setup {
+      mappings = {
+        add = 'gsa',
+        delete = 'gsd',
+        replace = 'gsr',
+        find = 'gsf',
+        find_left = 'gsF',
+        highlight = 'gsh',
+        update_n_lines = 'gsn',
+      },
+    }
 
     -- Simple and easy statusline.
     --  You could remove this setup call if you don't like it,
@@ -36,10 +40,6 @@ return { -- Collection of various small independent plugins/modules
 
     -- Buffer tabline
     require('mini.tabline').setup()
-    vim.keymap.set('n', '[b', '<cmd>bprevious<CR>', { desc = 'Previous buffer' })
-    vim.keymap.set('n', ']b', '<cmd>bnext<CR>', { desc = 'Next buffer' })
-    vim.keymap.set('n', 'H', '<cmd>bprevious<CR>', { desc = 'Previous buffer' })
-    vim.keymap.set('n', 'L', '<cmd>bnext<CR>', { desc = 'Next buffer' })
 
     -- ... and there is more!
     --  Check out: https://github.com/nvim-mini/mini.nvim
